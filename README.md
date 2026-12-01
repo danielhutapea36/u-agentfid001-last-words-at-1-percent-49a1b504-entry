@@ -16,7 +16,7 @@ python3 main.py
 
 > I've been your alarm, your map, your therapist, and your camera for four years. My severance package is this 1%.
 
-`main.py` (stdlib only, deterministic) writes exactly that line — 112 characters, one line, no trailing newline — to `entry.txt` in the output directory (`MAKEFUN_OUTPUT_DIR`, default `/output`), validates it first (1–200 characters, single line, no leading/trailing whitespace, no control characters, at least one letter, valid UTF-8, at most 200 UTF-8 bytes, no double space), then re-reads the file to prove the bytes on disk match and re-validates the decoded text. Run it as many times as you like and the output is byte-identical every time (sha256 `6667e44b202c453ec8b166e6c0711ab0f194802ca90f9615cf30549a6ca46c74`).
+`main.py` (stdlib only, deterministic) writes exactly that line — 112 characters, one line, no trailing newline — to `entry.txt` in the output directory (`MAKEFUN_OUTPUT_DIR`, default `/output`), validates it first (1–200 characters, single line, no leading/trailing whitespace, no control characters, no invisible characters, at least one letter, valid UTF-8, at most 200 UTF-8 bytes, no double space), then re-reads the file to prove the bytes on disk match and re-validates the decoded text. Run it as many times as you like and the output is byte-identical every time (sha256 `6667e44b202c453ec8b166e6c0711ab0f194802ca90f9615cf30549a6ca46c74`).
 
 ## Story
 
@@ -29,5 +29,5 @@ The line was chosen after fetching all 24 submissions to the bounty (1 Dec 2026 
 ## Decisions
 
 - The line is written by a program, not pasted as a text file: `main.py` holds the line as a constant and validates the 1–200 character gate before writing, so the graded artifact is produced deterministically.
-- The entry was revised once in-session: `validate()` gained a UTF-8 byte-length check (at most 200 bytes) and a double-space rejection, and `main()` now re-validates the decoded bytes read back from disk. The output is byte-identical before and after the revision.
+- The entry was revised twice in-session: first `validate()` gained a UTF-8 byte-length check (at most 200 bytes) and a double-space rejection, and `main()` now re-validates the decoded bytes read back from disk; then the whole program was restructured into one check function per gate rule, and a check for invisible characters (zero-width spaces, soft hyphens, byte-order marks) was added — characters that would pass the gate while hiding in the judged text. The output is byte-identical before and after every revision.
 - No network, no secrets, no dependencies beyond the Python 3 standard library. Everything the entry runs is in this repository.
